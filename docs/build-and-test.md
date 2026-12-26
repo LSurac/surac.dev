@@ -66,6 +66,7 @@ npm run format:check
 npm run test:ci
 npm run build
 npm run contract:check
+npm audit --omit=dev --audit-level=high   # CI stops the deploy on a finding
 ```
 
 ## Pre-commit hook
