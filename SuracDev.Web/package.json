@@ -8,7 +8,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "node src/build.mjs",
     "watch": "ng build --watch --configuration development",
     "serve:ssr": "node dist/surac-dev/server/server.mjs",
     "test": "ng test",

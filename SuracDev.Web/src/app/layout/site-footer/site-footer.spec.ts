@@ -5,7 +5,7 @@ import { SiteFooter, SOURCE_REPOSITORY_URL } from './site-footer';
 describe('app-site-footer', () => {
   it('links to the legal pages of the current locale and to the source code', async () => {
     await render(SiteFooter, {
-      inputs: { locale: 'en', updatedOn: '2026-11' },
+      inputs: { locale: 'en' },
       providers: [provideRouter([])],
     });
 
@@ -15,7 +15,12 @@ describe('app-site-footer', () => {
       'href',
       SOURCE_REPOSITORY_URL,
     );
-    expect(screen.getByText('Updated: 2026-11')).toBeInTheDocument();
+  });
+
+  it('shows the month of the build', async () => {
+    await render(SiteFooter, { inputs: { locale: 'en' }, providers: [provideRouter([])] });
+
+    expect(screen.getByText(`Updated: ${BUILD_MONTH}`)).toBeInTheDocument();
   });
 
   it('uses root paths for German', async () => {

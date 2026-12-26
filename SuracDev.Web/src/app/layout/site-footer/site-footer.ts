@@ -5,7 +5,7 @@ import { Locale } from '../../core/locale/locale';
 
 export const SOURCE_REPOSITORY_URL = 'https://github.com/LSurac/surac.dev';
 
-/** Legal links, the link to this repository and the last-updated date. */
+/** Legal links, the link to this repository and the month of the build. */
 @Component({
   selector: 'app-site-footer',
   imports: [RouterLink],
@@ -15,8 +15,8 @@ export const SOURCE_REPOSITORY_URL = 'https://github.com/LSurac/surac.dev';
 })
 export class SiteFooter {
   readonly locale = input.required<Locale>();
-  readonly updatedOn = input<string>('2026-12');
 
+  protected readonly updatedOn = BUILD_MONTH;
   protected readonly sourceUrl = SOURCE_REPOSITORY_URL;
   protected readonly strings = computed(() => uiStrings(this.locale()));
   protected readonly prefix = computed(() => (this.locale() === 'de' ? '' : '/en'));

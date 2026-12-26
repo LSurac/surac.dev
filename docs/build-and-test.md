@@ -46,7 +46,7 @@ npm run lint              # style rules (scripts/check-styles.mjs), then ESLint
 npm run format:check
 npm run test              # Vitest watch
 npm run test:ci           # once, coverage, threshold 80 % lines
-npm run build             # production SSR build into dist/surac-dev/{browser,server}
+npm run build             # production SSR build into dist/surac-dev/{browser,server}; src/build.mjs adds the month for the footer
 npm run serve:ssr         # node dist/surac-dev/server/server.mjs on :4000
 npm run api:generate      # regenerate NSwag clients (starts the API in the OpenApi environment)
 npm run contract:check    # fails if the committed clients are stale

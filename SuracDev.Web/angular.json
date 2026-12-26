@@ -30,6 +30,7 @@
               "entry": "src/server.ts"
             },
             "tsConfig": "tsconfig.app.json",
+            "define": { "BUILD_MONTH": "'dev'" },
             "inlineStyleLanguage": "scss",
             "stylePreprocessorOptions": {
               "includePaths": ["src"]
