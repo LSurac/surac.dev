@@ -59,6 +59,8 @@ export class CaseStudyPage {
     (this.study()?.images ?? []).map((image) => ({
       url: documentUrl(image.documentId ?? 0),
       caption: image.caption ?? '',
+      width: image.width,
+      height: image.height,
     })),
   );
 

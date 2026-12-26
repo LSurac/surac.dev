@@ -47,7 +47,13 @@
           <ui-prose [html]="study.caseStudyHtml" />
           @for (image of images(); track image.url) {
             <figure class="study__figure">
-              <img [src]="image.url" [alt]="image.caption" loading="lazy" />
+              <img
+                [src]="image.url"
+                [alt]="image.caption"
+                [attr.width]="image.width"
+                [attr.height]="image.height"
+                loading="lazy"
+              />
               <figcaption class="meta">{{ image.caption }}</figcaption>
             </figure>
           }

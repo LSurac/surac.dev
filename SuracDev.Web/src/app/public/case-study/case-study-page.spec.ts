@@ -21,7 +21,7 @@ const study: PublicCaseStudy = {
   outcome: 'Das Ergebnis.',
   caseStudyHtml: '<h2>Abschnitt</h2>\n<p>Text</p>',
   decisions: [{ title: 'Entscheidung', tradeOff: 'Abwägung' }],
-  images: [{ documentId: 21, caption: 'Startseite' }],
+  images: [{ documentId: 21, caption: 'Startseite', width: 1440, height: 900 }],
   fallbackFields: [],
 };
 
@@ -56,6 +56,16 @@ describe('case study page', () => {
       keywords: '.NET, Angular',
       author: { name: 'Leonard Surac' },
     });
+  });
+
+  it('reserves the space of an image, unless its size is unknown', async () => {
+    const images = [...(study.images ?? []), { documentId: 22, caption: 'Ohne Maße' }];
+    await renderPage(() => of({ ...study, images }));
+
+    const sized = await screen.findByRole('img', { name: 'Startseite' });
+    expect(sized).toHaveAttribute('width', '1440');
+    expect(sized).toHaveAttribute('height', '900');
+    expect(screen.getByRole('img', { name: 'Ohne Maße' })).not.toHaveAttribute('width');
   });
 
   it('tells the story of the project: problem, role, decisions, case study, images and outcome', async () => {

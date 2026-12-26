@@ -127,7 +127,8 @@ Serif 4 so it belongs to the type of the page. Chosen on 2026-11-12 from five di
 - **Skills (`ui-skill-list`):** one row per area, the skills as running text, "since" and qualifiers small.
   Never a level.
 - **Case study:** problem, own role, solution and implementation (text with its code excerpt), decisions
-  with trade-offs, outcome. "See it live" is the main action.
+  with trade-offs, outcome. "See it live" is the main action. Images carry the size the API reads from the
+  file, so the text below does not jump while they load.
 - **About page:** the numbered sections of the start page with a photo in a 4:5 frame that reserves its
   space. The side alternates from section to section; on phones it stands above the text. Photos show the
   maintainer, his cats or his things, never other identifiable people [M].
