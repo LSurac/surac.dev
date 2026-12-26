@@ -15,7 +15,7 @@ export const SOURCE_REPOSITORY_URL = 'https://github.com/LSurac/surac.dev';
 })
 export class SiteFooter {
   readonly locale = input.required<Locale>();
-  readonly updatedOn = input<string>('2026-11');
+  readonly updatedOn = input<string>('2026-12');
 
   protected readonly sourceUrl = SOURCE_REPOSITORY_URL;
   protected readonly strings = computed(() => uiStrings(this.locale()));
