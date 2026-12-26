@@ -96,7 +96,7 @@ SuracDev.Web/
       public/                               start page, case study, über-mich, application-link view, legal
       admin/                                login, content editors, documents, application links, statistics
       api/generated/                        NSwag clients (public.client.ts, admin.client.ts), never edited
-    styles/                                 _tokens.scss, _typography.scss, _layout.scss, styles.scss
+    styles/                                 colours, tokens, breakpoints, type (docs/design.md, "Where a style goes")
     i18n/                                   UI strings de/en (content comes from the API)
   public/fonts/                             self-hosted Source Serif 4 (woff2 + OFL)
   e2e/                                      Playwright tests and run script

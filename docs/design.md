@@ -1,70 +1,70 @@
 # Design
 
-The visual system of the public site. Chosen on 2026-11-07 from five mock-ups: direction A
-"Editorial" with the fact bar of direction B. The admin area reuses the tokens but is utilitarian.
+The visual system of the site. The direction "Editorial" was chosen on 2026-11-07 from five mock-ups
+and sharpened on 2026-12-26 (`docs/decisions.md`, "Redesign"). The admin area uses the same tokens but
+is utilitarian.
 
-## Principles
+Origin of a rule: **[M]** decided by the maintainer, **[P]** proposed and accepted with the mock-up of
+2026-12-26, open to change without asking twice.
 
-1. **Restraint is the differentiation.** The typical developer portfolio is dark, animated and
-   gradient-heavy. This site is a well-set page: paper, type, rules, whitespace. It should read like
-   the printed CV, only alive.
-2. **HR-first above the fold.** Name, title line, keyword line, years, location, two buttons
-   (CV PDF, e-mail), text links to GitHub and LinkedIn, photo. Nothing moves.
-3. **Type does the work.** A serif with optical sizes for display and lede text, the system grotesk
-   for UI, labels and metadata. One accent colour, used for kickers, links and the primary button
-   hover.
-4. **Content from the database, structure from the components.** No hardcoded text in templates.
+## Character
 
-## Tokens (`src/styles/_tokens.scss`)
+A well-set page: paper, type, rules, whitespace. It reads like the printed CV, only alive. Recruiters
+open it from an application on either device and stay well under a minute; hiring managers read on.
 
-Light (default):
+1. **Restraint is the differentiation [M].** The typical developer portfolio is dark, animated and
+   gradient-heavy. This one is not.
+2. **HR-first above the fold [M].** Name, title line, headline, location, two buttons (CV PDF, e-mail),
+   GitHub and LinkedIn, photo. On a phone the four facts are on the first screen as well. Nothing moves.
+3. **Type does the work [M].** One serif, the system grotesk, one accent colour.
+4. **Short on a phone [P].** Long lists use the width or fold; the start page was 13 screens long and
+   is below 10 now. Check the number when a section grows.
+5. **Content from the database, structure from the components [M].** No hardcoded text in templates.
 
-| Token | Value | Use |
-|---|---|---|
-| `--color-paper` | `#f6f3ec` | page background |
-| `--color-card` | `#fffdf8` | cards, project tiles |
-| `--color-ink` | `#1b1a17` | text, primary button |
-| `--color-ink-soft` | `#2d2b26` | lede text |
-| `--color-muted` | `#6b665c` | metadata, labels |
-| `--color-rule` | `#d9d3c4` | hairlines, borders |
-| `--color-accent` | `#8a2f1f` | kickers, links, hover |
-| `--color-focus` | `#1f3bd1` | focus ring (3:1 against paper) |
+## Colours (`src/styles/_colors.scss`)
 
-Dark (`@media (prefers-color-scheme: dark)`, no toggle):
+A colour is named by its job, never by its hue or place. The file is the only one that holds a colour
+value; dark (`prefers-color-scheme`, no toggle [M]) changes values, never components.
 
-| Token | Value |
-|---|---|
-| `--color-paper` | `#161513` |
-| `--color-card` | `#1c1b19` |
-| `--color-ink` | `#ece8df` |
-| `--color-ink-soft` | `#c9c4b8` |
-| `--color-muted` | `#9a958a` |
-| `--color-rule` | `#2d2c28` |
-| `--color-accent` | `#d49a7a` |
-| `--color-focus` | `#8fa3ff` |
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--color-bg` | `#f6f3ec` | `#161513` | the page |
+| `--color-surface` | `#fffdf8` | `#1c1b19` | code blocks, form controls |
+| `--color-text` | `#1b1a17` | `#ece8df` | text |
+| `--color-text-soft` | `#2d2b26` | `#c9c4b8` | lede |
+| `--color-text-muted` | `#6b665c` | `#9a958a` | metadata, labels |
+| `--color-border` | `#d9d3c4` | `#35332e` | hairlines inside a section, decorative |
+| `--color-border-strong` | `#1b1a17` | `#ece8df` | the rule that opens a section |
+| `--color-border-control` | `#89826f` | `#757064` | outline of a form control |
+| `--color-primary`, `--color-on-primary` | `#1b1a17`, `#f6f3ec` | `#ece8df`, `#161513` | main action and the text on it |
+| `--color-accent`, `--color-on-accent` | `#8a2f1f`, `#fffdf8` | `#d49a7a`, `#161513` | links, kickers, hover, and the text on it |
+| `--color-focus` | `#1f3bd1` | `#8fa3ff` | focus ring |
+| `--color-danger`, `-soft` | `#a61b1b`, `#f9e4df` | `#f29488`, `#3a1f1b` | errors, deleting |
+| `--color-success`, `-soft` | `#2b6134`, `#e3ecdd` | `#93c99a`, `#1d2f20` | saved, created |
+| `--color-warning` | `#7a4e00` | `#e0b35c` | untranslated marker |
 
-Typography:
+Contrast is WCAG 2.2 AA: 4.5:1 for text, 3:1 for the outline of a control and the focus ring. The pairs
+stand in `scripts/check-styles.mjs` and are calculated on every `npm run lint`.
 
-| Token | Value |
-|---|---|
-| `--font-serif` | `'Source Serif 4', 'Source Serif 4 Fallback', 'Iowan Old Style', Palatino, Georgia, serif` |
-| `--font-sans` | `system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif` |
-| `--font-mono` | `ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace` |
-| `--text-base` | `17px / 1.6` |
-| `--measure` | `64ch` maximum line length for prose |
+## Type and spacing (`src/styles/_tokens.scss`)
 
-Spacing is an 8-px scale (`--space-1` = 4px … `--space-9` = 96px). Radii are 0 (editorial) except
-form controls (2px). Shadows are not used.
+| Role | Token | Size | Where |
+|---|---|---|---|
+| Name | `--text-display` | 48 to 96 px, line height 0.95 | hero only |
+| Page title | `--text-title` | 29 to 56 px, line height 1.05 | `h1` of every other page |
+| Large figure | `--text-2xl` | 40 px | fact bar, e-mail address, admin titles |
+| Section and project title | `--text-xl` | 26 px | `ui-section-heading`, `ui-project-card` |
+| Entry title, lede | `--text-lg` | 21 px | timeline, lede, titles inside prose |
+| Body | `--text-base` | 17 px, line height 1.6, at most `--measure` (64ch) | prose |
+| UI | `--text-sm` | 15 px | buttons, link rows, forms |
+| Metadata, kicker | `--text-xs` | 13 px | stack lines, captions, labels |
 
-## Typography rules
-
-- `h1` serif 400, `clamp(44px, 7vw, 84px)`, line-height 0.98, letter-spacing −0.015em.
-- Section headings are small caps labels in the grotesk (13px, letter-spacing 0.18em, muted) with a
-  numbered counter in the accent colour, not big serif headings. The serif belongs to the hero and to
-  project titles.
-- Lede and pull quotes: serif 21–24px, max `--measure`.
-- Body: serif 17px for prose, grotesk 14–15px for metadata, tables, buttons.
-- Numbers in the fact bar: grotesk 700, 40px, tabular figures.
+- Titles, prose and figures are set in the serif, UI and metadata in the grotesk. Weight 400 throughout;
+  the grotesk goes to 600 for buttons and names, the serif to 700 only inside prose.
+- Tracked capitals (`styles/_label.scss`) belong to the kicker and to group titles in the admin. Buttons
+  and section titles are in sentence case: they are read faster and long German words fit [P].
+- Spacing is `--space-1` to `--space-8` (4, 8, 12, 16, 24, 32, 48, 64 px). Radii are 0 except controls
+  (2 px). No shadows.
 
 ## Fonts
 
@@ -93,28 +93,44 @@ Serif 4 so it belongs to the type of the page. Chosen on 2026-11-12 from five di
   cut (L 700, S 760, `opsz` 8, cap height 41/64, the S set apart) is used up to 48 px:
   `favicon.svg`, `favicon.ico` (16, 32, 48).
 - The letters are outlines (paths), not text: a favicon cannot load the web font. `favicon.svg`
-  switches to the dark tokens under `prefers-color-scheme: dark`; the PNGs are light.
+  switches to the dark colours under `prefers-color-scheme: dark`; the PNGs are light.
 - `site.webmanifest` names the 192 and 512 icons; the SSR server sends it as
   `application/manifest+json`. Built outside the repository from the variable font with fonttools
   and rendered with Chromium; to change the mark, rebuild every file from the parameters above.
 
 ## Layout
 
-- Content width 1040px, 24px side gutters, single column below 760px.
-- Sections are separated by 1px rules in `--color-rule`, 64px vertical rhythm (40px on phones).
-- Section grid: 220px label column + content column on desktop; stacked on phones.
-- Project cards: card surface, 1px rule, title in serif 26px, stack line in grotesk 13px, two text
-  links. The thumbnail slot shows a real screenshot or nothing (no placeholder pattern in production).
-- Fact bar (from mock-up B): four cells separated by rules, number + label, directly under the
-  hero.
-- Timeline: date column (grotesk 14px muted) + entry; dotted rules between entries.
-- Skills: three columns, lists with hairline rows, "since year" right-aligned in muted grotesk.
-- About page: the numbered section grid of the start page; serif text beside a captioned photo in a
-  4:5 frame (the frame reserves the space, so nothing shifts while it loads). The photo's side
-  alternates from section to section; on phones it sits above the text. Photos show the maintainer,
-  his cats or his things, never other identifiable people.
-- Case study order follows the story: problem, own role, solution and implementation (the case
-  study text with its code excerpt), decisions with trade-offs, outcome.
+- Content width 1040 px plus gutters (16 px on phones, 24 px from 640 px).
+- Base styles are the phone. Widths stand in `src/styles/_breakpoints.scss`: `$tablet` (640 px) puts
+  things side by side, `$desktop` (960 px) gives section titles their own 220 px column, `$wide`
+  (1200 px) is for the skill rows of the admin.
+- A section opens with a strong rule; hairlines separate entries inside it.
+- Every link or button that stands alone is at least 44 px high. A row of such links is `.link-row`.
+
+## Components
+
+| Need | Use | Not |
+|---|---|---|
+| main or second action | `ui-button`, one primary per place | an own button class |
+| title of a section | `ui-section-heading`; the address (`id`) goes on the `section` | an own `h2` style |
+| opening of a page | `.page-header` with `h1` and `.lede` | an own hero |
+| a row of text links | `.link-row` | loose inline links |
+| rendered Markdown | `ui-prose` | `innerHTML` in a page |
+
+- **Section titles stay in view** beside their section from 960 px (`position: sticky`). A sticky element
+  is a moving scroll target, which is why the address belongs to the section.
+- **Fact bar:** two by two on phones, one row from 640 px, left-aligned.
+- **Career (`ui-timeline`):** the first, current entry shows its bullets; older entries keep title,
+  summary and stack line and fold the bullets [M]. Native `details`, so it works without JavaScript.
+- **Projects (`ui-project-card`):** two columns from 640 px, no boxes; the title leads to the case study.
+  A picture slot shows a real screenshot or does not exist.
+- **Skills (`ui-skill-list`):** one row per area, the skills as running text, "since" and qualifiers small.
+  Never a level.
+- **Case study:** problem, own role, solution and implementation (text with its code excerpt), decisions
+  with trade-offs, outcome. "See it live" is the main action.
+- **About page:** the numbered sections of the start page with a photo in a 4:5 frame that reserves its
+  space. The side alternates from section to section; on phones it stands above the text. Photos show the
+  maintainer, his cats or his things, never other identifiable people [M].
 
 ## Links
 
@@ -124,19 +140,33 @@ another origin on the main pages.
 
 ## Interaction and motion
 
-- Hover: colour change on links and buttons, 120ms. Focus: 2px outline in `--color-focus` with
-  2px offset, never removed.
-- `prefers-reduced-motion: reduce` sets all transitions to 0.
-- No scroll-triggered animation, no parallax, no sticky hero, no animated counters, no carousel.
+- Hover changes a colour within 120 ms. Focus is a 2 px outline in `--color-focus` with 2 px offset,
+  never removed. `prefers-reduced-motion: reduce` sets the one transition token to 0.
+- No scroll-triggered animation, parallax, sticky hero, animated counter or carousel [M].
 
 ## Accessibility
 
-- WCAG 2.2 AA contrast for all text (checked for both themes). Accent on paper is 7.4:1;
-  muted on paper is 5.0:1.
-- Every interactive element reachable by keyboard; skip link to main content; landmarks (`header`,
-  `main`, `nav`, `footer`); language attribute follows the locale; images have alt text from the
-  content model.
-- The site renders fully without JavaScript (SSR); hydration only enhances.
+- Every interactive element is reachable by keyboard in page order; skip link; landmarks with names; the
+  language attribute follows the locale; images have alt text from the content model.
+- The site renders and works without JavaScript (SSR); hydration only enhances.
+
+## Where a style goes
+
+| I need | It goes into |
+|---|---|
+| a colour | `_colors.scss`, nowhere else |
+| a size, distance or duration used by several components | `_tokens.scss` |
+| a value one component uses | that component's file |
+| a width at which the layout changes | `_breakpoints.scss`, used through `from()` |
+| the look of a button, card, field | the component in `ui/` |
+| the same look where the markup differs | a mixin in `styles/` (`_label.scss`, `_list-button.scss`) |
+| the arrangement of one page | the style file of that page |
+
+`npm run lint` runs `scripts/check-styles.mjs`, which fails on a raw colour, a raw width in a media
+query, an undefined or unused token and a pair below its contrast.
+
+Exceptions: `ui-prose` and `ui-field` use `::ng-deep`, because rendered Markdown and projected form
+controls are not part of their templates.
 
 ## Explicitly never
 

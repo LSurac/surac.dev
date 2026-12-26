@@ -42,7 +42,7 @@ dotnet ef migrations has-pending-model-changes --project SuracDev.Api
 cd SuracDev.Web
 npm ci
 npm start                 # dev server on http://localhost:4200 with /api proxied to :5180
-npm run lint
+npm run lint              # style rules (scripts/check-styles.mjs), then ESLint
 npm run format:check
 npm run test              # Vitest watch
 npm run test:ci           # once, coverage, threshold 80 % lines

@@ -265,3 +265,21 @@ The maintainer's answers to the questions of the first pass of `docs/domain.md` 
   be made public; the admin removes it from the link first.
 - **The admin uses the glossary words.** "Kenntnisbereich" (not "Kenntnisgruppe"), "Interesse" for an
   entry of "Über mich", whose kind is its "Art"; "Abschnitt" means only a section of the start page.
+
+## Redesign (2026-12-26)
+
+- **"Editorial" was sharpened, not replaced.** Paper, serif, one accent colour and the monogram stay.
+  Changed after a clickable mock-up with the real texts: readable serif section titles instead of 13 px
+  capitals, serif figures, projects in two columns without boxes, skills as running text. Rejected: a new
+  look, which would have cost the monogram, the icons and the link preview for no gain with recruiters.
+- **Older career entries fold their bullets.** The career was the longest section, and the start page
+  took 13 phone screens. Title, summary and stack line stay visible; the price is one click for details
+  of earlier jobs.
+- **The start page stays the only one-page scroll.** Case studies and "Über mich" keep their own pages.
+  Rejected: moving everything onto one page, which would triple its length on a phone and take the
+  address a case study needs for search engines and for sending.
+- **Colours are named by their job, and a script guards the style rules.** `--color-ink` and
+  `--color-paper` became `--color-text` and `--color-bg`; errors, success and warnings got their own
+  colours instead of borrowing the accent. The reason for the script: white text on the dark theme's
+  accent (about 2.4:1) had been live unnoticed. Rejected: stylelint, a dependency with plugins for rules
+  that fit into one file without any.
