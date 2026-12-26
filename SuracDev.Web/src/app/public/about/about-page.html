@@ -1,7 +1,7 @@
 @if (failure()) {
   <app-unavailable-notice />
 } @else {
-  <header class="hero">
+  <header class="page-header">
     <h1>{{ strings().about.title }}</h1>
     <p class="lede">{{ strings().about.lede }}</p>
   </header>
@@ -30,7 +30,7 @@
               [attr.loading]="image.eager ? null : 'lazy'"
               [attr.fetchpriority]="image.eager ? 'high' : null"
             />
-            <figcaption class="about__caption">{{ image.alt }}</figcaption>
+            <figcaption class="meta about__caption">{{ image.alt }}</figcaption>
           </figure>
         }
       </div>

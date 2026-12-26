@@ -4,6 +4,8 @@
     [class.button--primary]="variant() === 'primary'"
     [href]="url"
     [attr.download]="download()"
+    [attr.target]="newTab() ? '_blank' : null"
+    [attr.rel]="newTab() ? 'noopener noreferrer' : null"
   >
     {{ label() }}
   </a>

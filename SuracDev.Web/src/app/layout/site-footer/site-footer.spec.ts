@@ -21,6 +21,7 @@ describe('app-site-footer', () => {
   it('uses root paths for German', async () => {
     await render(SiteFooter, { inputs: { locale: 'de' }, providers: [provideRouter([])] });
 
+    expect(screen.getByRole('navigation', { name: 'Rechtliches' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '/impressum');
   });
 });

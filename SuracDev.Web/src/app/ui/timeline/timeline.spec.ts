@@ -6,6 +6,7 @@ describe('ui-timeline', () => {
     await render(UiTimeline, {
       inputs: {
         label: 'Berufsstationen',
+        bulletsLabel: 'Aufgaben und Ergebnisse',
         entries: [
           {
             id: 1,
@@ -33,5 +34,24 @@ describe('ui-timeline', () => {
     expect(within(first).getByText('Zweiter Punkt')).toBeInTheDocument();
     expect(within(first).getByText('.NET · Angular')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Ausbildung' })).toBeInTheDocument();
+  });
+
+  it('opens the bullets of the first entry only and keeps the older ones one click away', async () => {
+    const entry = { period: '2020', organisation: 'Beispiel GmbH' };
+    await render(UiTimeline, {
+      inputs: {
+        label: 'Berufsstationen',
+        bulletsLabel: 'Aufgaben und Ergebnisse',
+        entries: [
+          { ...entry, id: 1, title: 'Aktuelle Stelle', bullets: ['Neuer Punkt'] },
+          { ...entry, id: 2, title: 'Frühere Stelle', bullets: ['Älterer Punkt'] },
+          { ...entry, id: 3, title: 'Praktikum', bullets: [] },
+        ],
+      },
+    });
+
+    expect(screen.getByText('Neuer Punkt').closest('details')).toHaveAttribute('open');
+    expect(screen.getByText('Älterer Punkt').closest('details')).not.toHaveAttribute('open');
+    expect(screen.getAllByText('Aufgaben und Ergebnisse')).toHaveLength(2);
   });
 });

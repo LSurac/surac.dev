@@ -1,0 +1,8 @@
+// The small tracked capitals of kickers and form group titles. Emits no CSS.
+@mixin label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

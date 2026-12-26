@@ -9,7 +9,7 @@ import { LocaleService } from '../../core/locale/locale.service';
 @Component({
   selector: 'app-unavailable-notice',
   template: `
-    <section class="hero">
+    <section class="page-header">
       <h1>{{ strings().unavailable.title }}</h1>
       <p class="lede">{{ strings().unavailable.text }}</p>
     </section>

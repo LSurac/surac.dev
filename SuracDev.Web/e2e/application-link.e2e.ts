@@ -77,7 +77,7 @@ test.describe('application link', () => {
       /Profil/,
       /Kontakt/,
     ]);
-    await expect(page.getByRole('link', { name: 'Lebenslauf (PDF)' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Lebenslauf (PDF)' }).first()).toHaveAttribute(
       'href',
       `/api/links/${token}/cv.pdf?locale=de`,
     );

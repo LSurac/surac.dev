@@ -28,6 +28,23 @@ describe('ui-button', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('opens a link to another site in a new tab when asked to', async () => {
+    await render(UiButton, {
+      inputs: { label: 'Live ansehen', href: 'https://example.org', newTab: true },
+    });
+
+    const link = screen.getByRole('link', { name: 'Live ansehen' });
+
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('keeps downloads and mail links in the same tab', async () => {
+    await render(UiButton, { inputs: { label: 'E-Mail', href: 'mailto:max@example.org' } });
+
+    expect(screen.getByRole('link', { name: 'E-Mail' })).not.toHaveAttribute('target');
+  });
+
   it('marks the primary variant and respects disabled', async () => {
     await render(UiButton, {
       inputs: { label: 'Speichern', variant: 'primary', disabled: true, type: 'submit' },

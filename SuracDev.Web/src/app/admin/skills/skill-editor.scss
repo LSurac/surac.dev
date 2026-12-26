@@ -1,13 +1,13 @@
 // A skill row has more fields than the fact row of `forms/editor.scss`, plus the move buttons.
-.skill {
-  grid-template-columns: minmax(9rem, 2fr) minmax(5rem, 1fr) minmax(8rem, 2fr) minmax(8rem, 2fr) auto;
+@use 'styles/breakpoints' as *;
 
-  @media (max-width: 1200px) {
+.skill {
+  @include from($tablet) {
     grid-template-columns: 1fr 1fr;
   }
 
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
+  @include from($wide) {
+    grid-template-columns: minmax(9rem, 2fr) minmax(5rem, 1fr) minmax(8rem, 2fr) minmax(8rem, 2fr) auto;
   }
 }
 

@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/angular';
-import { UiSkillColumns } from './skill-columns';
+import { UiSkillList } from './skill-list';
 
-describe('ui-skill-columns', () => {
+describe('ui-skill-list', () => {
   it('lists every group with its skills, the since year and the qualifier, never a level', async () => {
-    const { container } = await render(UiSkillColumns, {
+    const { container } = await render(UiSkillList, {
       inputs: {
         sinceLabel: 'seit',
         groups: [

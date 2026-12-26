@@ -67,7 +67,7 @@ describe('application link page', () => {
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent?.trim()),
     ).toEqual(['01 Arbeitsweise', '02 Profil', '03 Kontakt']);
-    expect(screen.getByRole('link', { name: 'Lebenslauf (PDF)' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Lebenslauf (PDF)' })[0]).toHaveAttribute(
       'href',
       '/api/links/abc_DEF-123/cv.pdf?locale=de',
     );
@@ -82,7 +82,7 @@ describe('application link page', () => {
     await screen.findByRole('heading', { level: 1 });
 
     expect(links.get).toHaveBeenCalledWith('abc_DEF-123', 'en');
-    expect(screen.getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'CV (PDF)' })[0]).toHaveAttribute(
       'href',
       '/api/links/abc_DEF-123/cv.pdf?locale=en',
     );

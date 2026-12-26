@@ -1,17 +1,12 @@
 <header class="header container">
   <a class="header__brand" [routerLink]="homeUrl()">{{ strings().siteName }}</a>
-  <nav class="header__nav" [attr.aria-label]="strings().nav.projects">
+  <nav class="header__nav" [attr.aria-label]="strings().nav.label">
     @for (section of sections(); track section.fragment) {
       <a [routerLink]="homeUrl()" [fragment]="section.fragment">{{ section.label }}</a>
     }
     <a [routerLink]="aboutUrl()">{{ strings().nav.about }}</a>
-    <a
-      class="header__locale"
-      [href]="switchUrl()"
-      [attr.lang]="otherLocale()"
-      [attr.hreflang]="otherLocale()"
-    >
-      {{ strings().localeSwitch.target }}
-    </a>
   </nav>
+  <a class="header__locale" [href]="switchUrl()" [attr.lang]="otherLocale()" [attr.hreflang]="otherLocale()">
+    {{ strings().localeSwitch.target }}
+  </a>
 </header>

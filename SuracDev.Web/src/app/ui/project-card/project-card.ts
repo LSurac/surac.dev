@@ -7,7 +7,10 @@ export interface ProjectCardLink {
   readonly href: string;
 }
 
-/** A project tile: serif title, status line, teaser, stack line and two text links (docs/design.md). */
+/**
+ * A project in the grid of the start page: status line, title, teaser, stack line and text links. The
+ * title leads to the case study as well, because that is where people click first (docs/design.md).
+ */
 @Component({
   selector: 'ui-project-card',
   imports: [RouterLink],

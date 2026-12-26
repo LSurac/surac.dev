@@ -3,43 +3,46 @@
   gap: var(--space-1);
   margin-bottom: var(--space-4);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .field__label {
-  color: var(--color-ink);
+  color: var(--color-text);
   font-weight: 600;
 }
 
 .field__badge {
   margin-left: var(--space-2);
   font-weight: 400;
-  font-size: 12px;
-  color: var(--color-accent);
+  font-size: var(--text-xs);
+  color: var(--color-warning);
 }
 
 .field__hint {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
 }
 
 .field__error {
   margin: 0;
-  color: var(--color-accent);
+  color: var(--color-danger);
 }
 
+// The control is projected content, so it is styled through ::ng-deep below the field.
 .field ::ng-deep :is(input, textarea, select) {
   width: 100%;
+  min-height: var(--touch-target);
   padding: var(--space-2);
-  border: 1px solid var(--color-rule);
-  border-radius: 2px;
-  background: var(--color-card);
-  color: var(--color-ink);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
 }
 
 .field ::ng-deep input[type='checkbox'] {
   width: auto;
+  min-height: 0;
 }
 
 .field ::ng-deep textarea {
@@ -48,5 +51,5 @@
 }
 
 .field--invalid ::ng-deep :is(input, textarea, select) {
-  border-color: var(--color-accent);
+  border-color: var(--color-danger);
 }

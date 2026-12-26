@@ -1,51 +1,73 @@
-.timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline__item + .timeline__item {
-  border-top: 1px dotted var(--color-rule);
-}
+@use 'styles/breakpoints' as *;
 
 .timeline__entry {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: var(--space-4);
+  gap: var(--space-1);
   padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
 
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
+  @include from($desktop) {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }
 
 .timeline__period {
-  margin: 0;
   font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--color-muted);
+  font-size: var(--text-sm);
+  // The line height of the title beside it, so both share a baseline.
+  line-height: calc(var(--text-lg) * 1.25);
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .timeline__title {
-  margin: 0 0 var(--space-1);
-  font-size: 22px;
-}
-
-.timeline__organisation,
-.timeline__detail {
-  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.25;
 }
 
 .timeline__summary {
-  margin: var(--space-2) 0 0;
+  margin-top: var(--space-2);
   max-width: var(--measure);
 }
 
+.timeline__detail {
+  margin-top: var(--space-2);
+}
+
+.timeline__more {
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    cursor: pointer;
+
+    &::before {
+      content: '+' / '';
+      width: 0.75em;
+    }
+
+    // Safari draws its own triangle even without `display: list-item`.
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] summary::before {
+    content: '\2212' / '';
+  }
+}
+
 .timeline__bullets {
-  margin: var(--space-2) 0;
-  list-style: disc;
-  padding-left: var(--space-5);
   max-width: var(--measure);
+  padding: 0 0 var(--space-2) 1.1em;
+  list-style: disc;
+
+  li + li {
+    margin-top: var(--space-1);
+  }
 }

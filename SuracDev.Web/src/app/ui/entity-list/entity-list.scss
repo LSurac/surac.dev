@@ -1,56 +1,40 @@
+@use 'styles/list-button' as *;
+
 .entities {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .entities__list {
   margin: 0 0 var(--space-3);
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--color-rule);
+  border-top: 1px solid var(--color-border);
 }
 
 .entities__item {
+  @include list-button;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  width: 100%;
-  padding: var(--space-2) var(--space-1);
-  border: 0;
-  border-bottom: 1px solid var(--color-rule);
-  background: none;
-  color: var(--color-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: color 120ms;
-
-  &:hover {
-    color: var(--color-accent);
-  }
-
-  &[aria-current='true'] {
-    font-weight: 600;
-    color: var(--color-accent);
-  }
+  justify-content: center;
 }
 
 .entities__item--muted .entities__title {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
 }
 
 .entities__meta {
-  color: var(--color-muted);
-  font-size: 13px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
 }
 
 .entities__create {
+  min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-ink);
-  border-radius: 2px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--color-ink);
+  color: var(--color-text);
   font: inherit;
   cursor: pointer;
 }

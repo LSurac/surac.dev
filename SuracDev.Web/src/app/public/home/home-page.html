@@ -26,12 +26,8 @@
   @switch (section) {
     @case ('Intro') {
       @if (intro()) {
-        <section class="section">
-          <ui-section-heading
-            [number]="numbers()['Intro']"
-            [title]="strings().sections.profile"
-            anchor="profil"
-          />
+        <section class="section" id="profil">
+          <ui-section-heading [number]="numbers()['Intro']" [title]="strings().sections.profile" />
           <div class="prose">
             <p class="lede">{{ intro() }}</p>
             @for (note of profileNotes(); track $index) {
@@ -43,15 +39,15 @@
     }
     @case ('Career') {
       @if (hasCareer()) {
-        <section class="section">
-          <ui-section-heading
-            [number]="numbers()['Career']"
-            [title]="strings().sections.career"
-            anchor="werdegang"
-          />
+        <section class="section" id="werdegang">
+          <ui-section-heading [number]="numbers()['Career']" [title]="strings().sections.career" />
           <div>
             <p class="kicker home__subheading">{{ strings().sections.experiences }}</p>
-            <ui-timeline [label]="strings().sections.experiences" [entries]="experiences()" />
+            <ui-timeline
+              [label]="strings().sections.experiences"
+              [bulletsLabel]="strings().career.bullets"
+              [entries]="experiences()"
+            />
             <p class="kicker home__subheading">{{ strings().sections.education }}</p>
             <ui-timeline [label]="strings().sections.education" [entries]="education()" />
           </div>
@@ -60,12 +56,8 @@
     }
     @case ('Projects') {
       @if (projects().length > 0) {
-        <section class="section">
-          <ui-section-heading
-            [number]="numbers()['Projects']"
-            [title]="strings().sections.projects"
-            anchor="projekte"
-          />
+        <section class="section" id="projekte">
+          <ui-section-heading [number]="numbers()['Projects']" [title]="strings().sections.projects" />
           <div class="home__projects">
             @for (project of projects(); track project.id) {
               <ui-project-card
@@ -85,25 +77,17 @@
     }
     @case ('Skills') {
       @if (skillGroups().length > 0) {
-        <section class="section">
-          <ui-section-heading
-            [number]="numbers()['Skills']"
-            [title]="strings().sections.skills"
-            anchor="kenntnisse"
-          />
-          <ui-skill-columns [groups]="skillGroups()" [sinceLabel]="strings().skills.since" />
+        <section class="section" id="kenntnisse">
+          <ui-section-heading [number]="numbers()['Skills']" [title]="strings().sections.skills" />
+          <ui-skill-list [groups]="skillGroups()" [sinceLabel]="strings().skills.since" />
         </section>
       }
     }
     @case ('WorkingMode') {
       @if (workingMode().length > 0) {
-        <section class="section">
-          <ui-section-heading
-            [number]="numbers()['WorkingMode']"
-            [title]="strings().sections.workingMode"
-            anchor="arbeitsweise"
-          />
-          <div class="prose">
+        <section class="section" id="arbeitsweise">
+          <ui-section-heading [number]="numbers()['WorkingMode']" [title]="strings().sections.workingMode" />
+          <div class="prose home__working-mode">
             @for (paragraph of workingMode(); track $index) {
               <p>{{ paragraph }}</p>
             }
@@ -120,21 +104,26 @@
 }
 
 @if (hero(); as person) {
-  <section class="section">
-    <ui-section-heading
-      [number]="numbers()['Contact']"
-      [title]="strings().sections.contact"
-      anchor="kontakt"
-    />
-    <div class="prose">
-      <p>{{ strings().contact.lede }}</p>
-      <p class="home__contact">
-        <a [href]="'mailto:' + person.email">{{ person.email }}</a>
-        @for (link of profileLinks(); track link.href) {
-          <a [href]="link.href" target="_blank" rel="me noopener noreferrer">{{ link.label }}</a>
-        }
+  <section class="section" id="kontakt">
+    <ui-section-heading [number]="numbers()['Contact']" [title]="strings().sections.contact" />
+    <div>
+      <p class="lede">{{ strings().contact.lede }}</p>
+      <p>
+        <a class="home__mail" [href]="'mailto:' + person.email">{{ person.email }}</a>
       </p>
-      <p class="meta">{{ person.location }}</p>
+      <div class="home__contact">
+        <ui-button
+          [label]="cvDownload().label"
+          variant="primary"
+          [href]="cvDownload().href"
+          [download]="cvDownload().fileName"
+        />
+        <p class="link-row">
+          @for (link of profileLinks(); track link.href) {
+            <a [href]="link.href" target="_blank" rel="me noopener noreferrer">{{ link.label }}</a>
+          }
+        </p>
+      </div>
     </div>
   </section>
 }

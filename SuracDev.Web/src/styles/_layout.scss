@@ -1,5 +1,8 @@
-// Layout primitives (docs/design.md, "Layout").
+// Layout primitives (docs/design.md, "Layout"): arrangement shared by several pages, no component looks.
+@use 'breakpoints' as *;
+
 .container {
+  width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
@@ -11,19 +14,43 @@
   max-width: var(--admin-width);
 }
 
+// The opening of every page except the start page: title, lede and what belongs to them.
+.page-header {
+  padding: var(--space-5) 0 var(--space-6);
+
+  > * + * {
+    margin-top: var(--space-3);
+  }
+}
+
 .section {
-  padding: var(--space-8) 0;
-  border-bottom: 1px solid var(--color-rule);
   display: grid;
   // minmax(0, 1fr) instead of 1fr: a plain 1fr track never shrinks below its content's min-content
   // width, so a long code line in a <pre> would widen the page instead of scrolling inside the block.
-  grid-template-columns: var(--label-column) minmax(0, 1fr);
-  gap: var(--space-7);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-6) 0 var(--space-7);
+  border-top: 1px solid var(--color-border-strong);
 
-  @media (max-width: 760px) {
-    padding: 40px 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+  @include from($desktop) {
+    grid-template-columns: var(--label-column) minmax(0, 1fr);
+    gap: var(--space-7);
+    padding: var(--space-7) 0 var(--space-8);
+  }
+}
+
+// A row of standalone text links, each a full touch target.
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
   }
 }
 
@@ -31,12 +58,12 @@
   position: absolute;
   left: var(--gutter);
   top: -100px;
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-ink);
-  color: var(--color-paper);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-family: var(--font-sans);
-  font-size: 14px;
-  z-index: 10;
+  font-size: var(--text-sm);
 
   &:focus {
     top: var(--space-2);

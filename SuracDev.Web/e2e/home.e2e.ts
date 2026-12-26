@@ -134,7 +134,7 @@ test.describe('start page', () => {
     await page.goto('/');
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('link', { name: 'Lebenslauf (PDF)' }).click(),
+      page.getByRole('link', { name: 'Lebenslauf (PDF)' }).first().click(),
     ]);
 
     expect(download.suggestedFilename()).toBe('Lebenslauf_Max_Mustermann.pdf');

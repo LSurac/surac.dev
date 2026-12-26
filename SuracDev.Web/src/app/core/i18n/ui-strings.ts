@@ -9,6 +9,8 @@ export interface UiStrings {
   readonly skipToContent: string;
   readonly siteName: string;
   readonly nav: {
+    /** Accessible name of the header navigation. */
+    readonly label: string;
     readonly projects: string;
     readonly career: string;
     readonly workingMode: string;
@@ -16,6 +18,8 @@ export interface UiStrings {
   };
   readonly localeSwitch: { readonly label: string; readonly target: string };
   readonly footer: {
+    /** Accessible name of the footer navigation. */
+    readonly label: string;
     readonly imprint: string;
     readonly privacy: string;
     readonly sourceCode: string;
@@ -36,7 +40,7 @@ export interface UiStrings {
     readonly cv: string;
     readonly photoAlt: (name: string) => string;
   };
-  readonly career: { readonly openEnd: string; readonly grade: string };
+  readonly career: { readonly openEnd: string; readonly grade: string; readonly bullets: string };
   readonly projects: {
     readonly caseStudy: string;
     readonly live: string;
@@ -71,9 +75,16 @@ export interface UiStrings {
 const de: UiStrings = {
   skipToContent: 'Zum Inhalt springen',
   siteName: 'Leonard Surac',
-  nav: { projects: 'Projekte', career: 'Werdegang', workingMode: 'Arbeitsweise', about: 'Über mich' },
+  nav: {
+    label: 'Hauptnavigation',
+    projects: 'Projekte',
+    career: 'Werdegang',
+    workingMode: 'Arbeitsweise',
+    about: 'Über mich',
+  },
   localeSwitch: { label: 'Sprache', target: 'English' },
   footer: {
+    label: 'Rechtliches',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
     sourceCode: 'Quellcode dieser Seite',
@@ -90,7 +101,7 @@ const de: UiStrings = {
     contact: 'Kontakt',
   },
   hero: { email: 'E-Mail schreiben', cv: 'Lebenslauf (PDF)', photoAlt: (name) => `Porträt von ${name}` },
-  career: { openEnd: 'heute', grade: 'Note' },
+  career: { openEnd: 'heute', grade: 'Note', bullets: 'Aufgaben und Ergebnisse' },
   projects: {
     caseStudy: 'Fallstudie lesen',
     live: 'Live ansehen',
@@ -144,9 +155,16 @@ const de: UiStrings = {
 const en: UiStrings = {
   skipToContent: 'Skip to content',
   siteName: 'Leonard Surac',
-  nav: { projects: 'Projects', career: 'Career', workingMode: 'How I work', about: 'About' },
+  nav: {
+    label: 'Main navigation',
+    projects: 'Projects',
+    career: 'Career',
+    workingMode: 'How I work',
+    about: 'About',
+  },
   localeSwitch: { label: 'Language', target: 'Deutsch' },
   footer: {
+    label: 'Legal',
     imprint: 'Legal notice',
     privacy: 'Privacy',
     sourceCode: 'Source code of this site',
@@ -163,7 +181,7 @@ const en: UiStrings = {
     contact: 'Contact',
   },
   hero: { email: 'Write an e-mail', cv: 'CV (PDF)', photoAlt: (name) => `Portrait of ${name}` },
-  career: { openEnd: 'present', grade: 'Grade' },
+  career: { openEnd: 'present', grade: 'Grade', bullets: 'Tasks and results' },
   projects: {
     caseStudy: 'Read the case study',
     live: 'See it live',

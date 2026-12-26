@@ -1,4 +1,6 @@
-<h2 class="heading" [attr.id]="anchor()">
-  <span class="heading__number" aria-hidden="true">{{ number() }}</span>
+<h2 class="heading">
+  @if (number(); as text) {
+    <span class="heading__number" aria-hidden="true">{{ text }}</span>
+  }
   {{ title() }}
 </h2>

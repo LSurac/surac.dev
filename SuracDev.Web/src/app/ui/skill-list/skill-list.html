@@ -1,0 +1,20 @@
+<div>
+  @for (group of groups(); track group.id) {
+    <section class="skills__group">
+      <h3 class="skills__name">{{ group.name }}</h3>
+      <ul [attr.aria-label]="group.name">
+        @for (skill of group.skills; track skill.name) {
+          <li class="skills__item">
+            <span>{{ skill.name }}</span>
+            @if (skill.qualifier) {
+              <span class="skills__note">&ngsp;({{ skill.qualifier }})</span>
+            }
+            @if (skill.sinceYear) {
+              <span class="skills__note">&ngsp;{{ sinceLabel() }} {{ skill.sinceYear }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

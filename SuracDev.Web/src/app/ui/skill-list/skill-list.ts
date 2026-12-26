@@ -7,21 +7,21 @@ export interface SkillItem {
   readonly qualifier?: string | null;
 }
 
-/** One column of `ui-skill-columns`. */
-export interface SkillColumn {
+/** One row of `ui-skill-list`: an area and its skills. */
+export interface SkillGroup {
   readonly id: number;
   readonly name: string;
   readonly skills: readonly SkillItem[];
 }
 
-/** Skills in up to three columns with hairline rows and the "since" year right-aligned (docs/design.md). */
+/** One row per area with its skills as running text, so all of them fit on one screen (docs/design.md). */
 @Component({
-  selector: 'ui-skill-columns',
-  templateUrl: './skill-columns.html',
-  styleUrl: './skill-columns.scss',
+  selector: 'ui-skill-list',
+  templateUrl: './skill-list.html',
+  styleUrl: './skill-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UiSkillColumns {
-  readonly groups = input.required<readonly SkillColumn[]>();
+export class UiSkillList {
+  readonly groups = input.required<readonly SkillGroup[]>();
   readonly sinceLabel = input.required<string>();
 }

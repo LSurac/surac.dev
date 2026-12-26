@@ -1,18 +1,24 @@
+// As a grid item the host stretches, so two buttons can share a row evenly. A narrow place may set
+// `--button-padding`.
 :host {
-  display: inline-block;
+  display: inline-grid;
 }
 
 .button {
-  display: inline-block;
-  padding: 12px 20px;
-  border: 1px solid var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-2) var(--button-padding, var(--space-5));
+  border: 1px solid var(--color-primary);
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -32,12 +38,11 @@
 }
 
 .button--primary {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 
   &:hover {
     background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-accent);
   }
 }

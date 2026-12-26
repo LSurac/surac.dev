@@ -1,23 +1,49 @@
-.home__subheading {
-  margin: 0 0 var(--space-2);
+@use 'styles/breakpoints' as *;
 
-  & + * + & {
+.home__greeting {
+  margin-top: var(--space-5);
+}
+
+.home__subheading {
+  margin-bottom: var(--space-2);
+
+  ui-timeline + & {
     margin-top: var(--space-6);
   }
 }
 
 .home__projects {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
+
+  @include from($tablet) {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-7);
+  }
+}
+
+.home__working-mode {
+  @include from($desktop) {
+    max-width: none;
+    columns: 2;
+    column-gap: var(--space-6);
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+.home__mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: clamp(var(--text-xl), 5vw, var(--text-2xl));
+  overflow-wrap: anywhere;
 }
 
 .home__contact {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  font-family: var(--font-sans);
-}
-
-.home__greeting {
-  margin: var(--space-5) 0 0;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
 }

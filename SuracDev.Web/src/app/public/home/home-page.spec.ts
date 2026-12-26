@@ -145,13 +145,16 @@ describe('app-home-page', () => {
     );
   });
 
-  it('offers the CV as PDF download in the page language, named by the server', async () => {
+  it('offers the CV in the hero and in the contact section, in the page language and named by the server', async () => {
     await render(HomePage, { providers: providers().providers, inputs: { locale: 'en' } });
 
-    const download = await screen.findByRole('link', { name: 'CV (PDF)' });
+    const downloads = await screen.findAllByRole('link', { name: 'CV (PDF)' });
 
-    expect(download).toHaveAttribute('href', '/api/public/cv.pdf?locale=en');
-    expect(download).toHaveAttribute('download', '');
+    expect(downloads).toHaveLength(2);
+    for (const download of downloads) {
+      expect(download).toHaveAttribute('href', '/api/public/cv.pdf?locale=en');
+      expect(download).toHaveAttribute('download', '');
+    }
   });
 
   it('shows the sections in the public order with numbered headings', async () => {
@@ -161,6 +164,15 @@ describe('app-home-page', () => {
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent?.trim()),
     ).toEqual(['01 Profil', '02 Werdegang', '03 Projekte', '04 Kenntnisse', '05 Arbeitsweise', '06 Kontakt']);
+  });
+
+  it('gives every section the address the navigation links to', async () => {
+    await render(HomePage, { providers: providers().providers });
+    await screen.findByRole('heading', { level: 1 });
+
+    expect(
+      screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.closest('section')?.id),
+    ).toEqual(['profil', 'werdegang', 'projekte', 'kenntnisse', 'arbeitsweise', 'kontakt']);
   });
 
   it('follows the section order, greeting and downloads of an application link', async () => {
@@ -181,10 +193,9 @@ describe('app-home-page', () => {
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent?.trim()),
     ).toEqual(['01 Projekte', '02 Arbeitsweise', '03 Kenntnisse', '04 Werdegang', '05 Profil', '06 Kontakt']);
     expect(screen.getByText('Für das Team Backend')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Lebenslauf (PDF)' })).toHaveAttribute(
-      'href',
-      '/api/links/abc/cv.pdf?locale=de',
-    );
+    for (const download of screen.getAllByRole('link', { name: 'Lebenslauf (PDF)' })) {
+      expect(download).toHaveAttribute('href', '/api/links/abc/cv.pdf?locale=de');
+    }
     expect(
       within(screen.getByRole('list', { name: 'Unterlagen' })).getByRole('link', { name: 'Anschreiben' }),
     ).toHaveAttribute('href', '/api/links/abc/documents/3?locale=de');

@@ -19,6 +19,10 @@ describe('ui-project-card', () => {
     });
 
     expect(screen.getByRole('heading', { level: 3, name: 'Vereinswebsite' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Vereinswebsite' })).toHaveAttribute(
+      'href',
+      '/projekte/vereinswebsite',
+    );
     expect(screen.getByText('Im Betrieb · seit 2023')).toBeInTheDocument();
     expect(screen.getByText('.NET · Angular · PostgreSQL')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Fallstudie lesen' })).toHaveAttribute(

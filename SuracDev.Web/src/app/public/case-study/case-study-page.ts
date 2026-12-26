@@ -6,7 +6,9 @@ import { UiStrings, uiStrings } from '../../core/i18n/ui-strings';
 import { Locale } from '../../core/locale/locale';
 import { Seo } from '../../core/seo/seo';
 import { caseStudyData } from '../../core/seo/structured-data';
+import { UiButton } from '../../ui/button/button';
 import { UiProse } from '../../ui/prose/prose';
+import { UiSectionHeading } from '../../ui/section-heading/section-heading';
 import { documentUrl, PublicContent } from '../content/public-content';
 import { failureOf, valueOf } from '../content/load-state';
 import { NotFoundPage } from '../not-found/not-found-page';
@@ -25,7 +27,7 @@ interface StudyLink {
  */
 @Component({
   selector: 'app-case-study-page',
-  imports: [NotFoundPage, RouterLink, UiProse, UnavailableNotice],
+  imports: [NotFoundPage, RouterLink, UiButton, UiProse, UiSectionHeading, UnavailableNotice],
   templateUrl: './case-study-page.html',
   styleUrl: './case-study-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

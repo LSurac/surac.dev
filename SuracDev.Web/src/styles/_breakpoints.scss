@@ -1,0 +1,11 @@
+// The widths at which the layout changes, and the only file that holds one. Emits no CSS. The base
+// styles of a component are the phone; `from()` adds to them.
+$tablet: 40rem; // 640 px: two columns fit
+$desktop: 60rem; // 960 px: section titles move into their own column
+$wide: 75rem; // 1200 px: the widest admin rows fit on one line
+
+@mixin from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}

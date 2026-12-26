@@ -17,6 +17,8 @@ export class UiButton {
   readonly variant = input<ButtonVariant>('secondary');
   readonly href = input<string | null>(null);
   readonly download = input<string | null>(null);
+  /** For links to other sites (docs/design.md, "Links"). */
+  readonly newTab = input(false);
   readonly type = input<'button' | 'submit'>('button');
   readonly disabled = input(false);
 

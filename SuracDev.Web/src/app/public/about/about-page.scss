@@ -1,67 +1,50 @@
-.hero {
-  padding: 56px 0 40px;
-  border-bottom: 1px solid var(--color-rule);
-}
+// Phone: the photo above the text. Wider: beside it, the side alternating from section to section.
+@use 'styles/breakpoints' as *;
 
-// Text beside the photo on wide screens, the side alternating from section to section; the photo
-// above the text on phones (docs/design.md, "Layout").
 .about__entry {
+  --photo-width: 260px;
+
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   align-items: start;
 }
 
 .about__entry--with-image {
-  grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
-
-  &.about__entry--image-first {
-    grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
-
-    .about__figure {
-      order: -1;
-    }
+  @include from($tablet) {
+    grid-template-columns: minmax(0, 1fr) var(--photo-width);
+    gap: var(--space-6);
   }
+}
 
-  @media (max-width: 760px) {
-    &,
-    &.about__entry--image-first {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .about__figure {
-      order: -1;
-      max-width: 420px;
-    }
+.about__entry--image-first {
+  @include from($tablet) {
+    grid-template-columns: var(--photo-width) minmax(0, 1fr);
   }
 }
 
 .about__text {
-  max-width: var(--measure);
-  font-family: var(--font-serif);
-  font-size: 19px;
-  line-height: 1.6;
-  color: var(--color-ink-soft);
+  font-size: 1.1875rem;
 }
 
 .about__figure {
-  margin: 0;
+  order: -1;
+  max-width: 420px;
+
+  @include from($tablet) {
+    .about__entry:not(.about__entry--image-first) > & {
+      order: 0;
+    }
+  }
 }
 
 // One 4:5 frame for every photo: the space is reserved before the image arrives (no layout
 // shift), whatever its own proportions are.
 .about__image {
-  display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid var(--color-rule);
 }
 
 .about__caption {
   margin-top: var(--space-2);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--color-muted);
 }

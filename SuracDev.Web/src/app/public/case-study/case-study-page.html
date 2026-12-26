@@ -3,39 +3,46 @@
 } @else if (failure() === 'unavailable') {
   <app-unavailable-notice />
 } @else if (study(); as study) {
-  <article class="study">
-    <header class="hero">
-      <p class="meta study__back">
+  <article>
+    <header class="page-header">
+      <p class="link-row">
         <a [routerLink]="homePath()">{{ strings().caseStudy.back }}</a>
       </p>
       <p class="kicker">{{ statusLine() }}</p>
-      <h1 class="study__title">{{ study.title }}</h1>
+      <h1>{{ study.title }}</h1>
       <p class="lede">{{ study.teaser }}</p>
       <p class="meta">{{ stackLine() }}</p>
-      <p class="meta study__links">
-        @for (link of links(); track link.href) {
-          <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
-        }
-      </p>
+      @if (links().length > 0) {
+        <div class="study__links">
+          @for (link of links(); track link.href) {
+            <ui-button
+              [label]="link.label"
+              [variant]="$first ? 'primary' : 'secondary'"
+              [href]="link.href"
+              [newTab]="true"
+            />
+          }
+        </div>
+      }
     </header>
 
     @if (study.problem) {
       <section class="section">
-        <h2 class="study__label">{{ strings().caseStudy.problem }}</h2>
+        <ui-section-heading [title]="strings().caseStudy.problem" />
         <p class="prose">{{ study.problem }}</p>
       </section>
     }
 
     @if (study.myRole) {
       <section class="section">
-        <h2 class="study__label">{{ strings().caseStudy.role }}</h2>
+        <ui-section-heading [title]="strings().caseStudy.role" />
         <p class="prose">{{ study.myRole }}</p>
       </section>
     }
 
     @if (study.caseStudyHtml) {
       <section class="section">
-        <h2 class="study__label">{{ strings().caseStudy.caseStudy }}</h2>
+        <ui-section-heading [title]="strings().caseStudy.caseStudy" />
         <div>
           <ui-prose [html]="study.caseStudyHtml" />
           @for (image of images(); track image.url) {
@@ -50,8 +57,8 @@
 
     @if (decisions().length > 0) {
       <section class="section">
-        <h2 class="study__label">{{ strings().caseStudy.decisions }}</h2>
-        <dl class="study__decisions">
+        <ui-section-heading [title]="strings().caseStudy.decisions" />
+        <dl class="prose study__decisions">
           @for (decision of decisions(); track $index) {
             <dt>{{ decision.title }}</dt>
             <dd>{{ decision.tradeOff }}</dd>
@@ -62,7 +69,7 @@
 
     @if (study.outcome) {
       <section class="section">
-        <h2 class="study__label">{{ strings().caseStudy.outcome }}</h2>
+        <ui-section-heading [title]="strings().caseStudy.outcome" />
         <p class="prose">{{ study.outcome }}</p>
       </section>
     }

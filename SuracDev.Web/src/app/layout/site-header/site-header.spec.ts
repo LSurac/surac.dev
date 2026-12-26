@@ -1,5 +1,5 @@
 import { provideRouter, Router } from '@angular/router';
-import { render, screen } from '@testing-library/angular';
+import { render, screen, within } from '@testing-library/angular';
 import { SiteHeader } from './site-header';
 
 describe('app-site-header', () => {
@@ -7,7 +7,11 @@ describe('app-site-header', () => {
     await render(SiteHeader, { inputs: { locale: 'de' }, providers: [provideRouter([])] });
 
     expect(screen.getByRole('link', { name: 'Leonard Surac' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Projekte' })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('navigation', { name: 'Hauptnavigation' })).getByRole('link', {
+        name: 'Projekte',
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Über mich' })).toHaveAttribute('href', '/ueber-mich');
     expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en');
   });

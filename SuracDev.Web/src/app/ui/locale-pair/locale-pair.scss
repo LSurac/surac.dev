@@ -1,10 +1,12 @@
+@use 'styles/breakpoints' as *;
+@use 'styles/label' as *;
+
 .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: var(--space-5);
 
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
+  @include from($tablet) {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -16,10 +18,8 @@
 }
 
 .pair__heading {
+  @include label;
+
   margin-bottom: var(--space-3);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
 }

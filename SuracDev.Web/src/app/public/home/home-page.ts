@@ -24,13 +24,14 @@ import { Locale } from '../../core/locale/locale';
 import { Seo } from '../../core/seo/seo';
 import { homeData } from '../../core/seo/structured-data';
 import { SOURCE_REPOSITORY_URL } from '../../layout/site-footer/site-footer';
+import { UiButton } from '../../ui/button/button';
 import { Fact } from '../../ui/fact-bar/fact';
 import { UiFactBar } from '../../ui/fact-bar/fact-bar';
 import { HeroDownload, HeroLink, UiHero } from '../../ui/hero/hero';
 import { ProjectCardLink, UiProjectCard } from '../../ui/project-card/project-card';
 import { DownloadItem, UiDownloadList } from '../../ui/download-list/download-list';
 import { UiSectionHeading } from '../../ui/section-heading/section-heading';
-import { SkillColumn, UiSkillColumns } from '../../ui/skill-columns/skill-columns';
+import { SkillGroup, UiSkillList } from '../../ui/skill-list/skill-list';
 import { TimelineEntry, UiTimeline } from '../../ui/timeline/timeline';
 import { valueOf } from '../content/load-state';
 import { documentUrl, PublicContent } from '../content/public-content';
@@ -87,7 +88,16 @@ interface ProjectCardView {
  */
 @Component({
   selector: 'app-home-page',
-  imports: [UiDownloadList, UiFactBar, UiHero, UiProjectCard, UiSectionHeading, UiSkillColumns, UiTimeline],
+  imports: [
+    UiButton,
+    UiDownloadList,
+    UiFactBar,
+    UiHero,
+    UiProjectCard,
+    UiSectionHeading,
+    UiSkillList,
+    UiTimeline,
+  ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -173,7 +183,7 @@ export class HomePage {
   protected readonly projects = computed(() =>
     (valueOf(this.projectsResource) ?? []).map((item) => toProjectCard(item, this.strings(), this.locale())),
   );
-  protected readonly skillGroups = computed<SkillColumn[]>(() =>
+  protected readonly skillGroups = computed<SkillGroup[]>(() =>
     (valueOf(this.skillsResource) ?? []).map((group) => ({
       id: group.id ?? 0,
       name: group.name ?? '',

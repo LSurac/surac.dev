@@ -1,6 +1,8 @@
-// Global styles: tokens, reset, typography, layout primitives. Component styles stay in the
-// components. docs/design.md is the specification; this file implements it.
+// Global styles, in cascade order; no rules of its own. Component styles stay in the components.
+// docs/design.md is the specification.
+@use 'styles/colors';
 @use 'styles/tokens';
+@use 'styles/fonts';
 @use 'styles/reset';
 @use 'styles/typography';
 @use 'styles/layout';
