@@ -86,3 +86,13 @@ Non-obvious traps already hit once. Add the date and the symptom; keep entries s
   on a new IP, every `/api` request answers 502 and the web healthcheck turns unhealthy, which also
   fails `docker compose up --wait`. Seen on 2026-11-21 after the PostgreSQL 19 cutover. Fix:
   `docker compose restart surac-dev-web` in `/opt/surac-dev`.
+- **`npm audit fix --omit=dev` removes the dev packages from `node_modules`** (2026-12-26). Lint, tests
+  and build all fail afterwards. Run `npm ci`; the lockfile itself is right.
+- **`npm run build` and `npm run e2e` must not run at the same time** (2026-12-26, `EBUSY` while copying
+  the fonts): the E2E run builds into the same `dist/`. It also makes a preview server on the old build
+  serve pages without their stylesheet, so restart that one.
+- **NSwag can report a missing `CreateWebHostBuilder` although nothing is wrong** (2026-12-26, seen once
+  on a busy machine right after a build). If the API starts with `ASPNETCORE_ENVIRONMENT=OpenApi`, run
+  `npm run api:generate` again.
+- **The web image is built from `src/`, `public/` and the config files only.** A script the build needs
+  has to live in `src/` (`src/build.mjs`) or be added to `SuracDev.Web/Dockerfile`.

@@ -38,6 +38,7 @@ against. Access to Search Console and Seq lives in the maintainer's private tool
 | Date | Change | Measure on | How |
 |---|---|---|---|
 | 2026-11-11 | JSON-LD per page, preview card for pages without an image, descriptions for the about and legal pages, 301 for trailing slashes | 2026-12-09 | Search Console totals and queries with the name (2026-11-11 to 2026-12-08 against the baseline), index status of all sitemap URLs, detected rich results (URL inspection), Seq visits and referrers over 30 days |
+| 2026-12-26 | Sharpened design, new case study `sanctuary-of-sound` in both languages, updated texts of three projects and the profile, image sizes in the markup | 2027-01-23 | Index status of the two new URLs, Search Console queries with the project names (2026-12-27 to 2027-01-22 against the four weeks before) |
 
 ## On-site usage (Seq)
 

@@ -132,7 +132,7 @@ flows towards them.
 
 | Upstream | Downstream | Pattern | Content |
 |---|---|---|---|
-| Filing documents | Presenting the portfolio | customer / supplier | document ids that must name public images (`DocumentReferences.EnsurePublicImagesAsync`) |
+| Filing documents | Presenting the portfolio | customer / supplier | document ids that must name public images (`DocumentReferences.EnsurePublicImagesAsync`), the pixel size of those images (`ImageSizes.ReadAsync`) |
 | Filing documents | Applying | customer / supplier | link-only documents to attach (`ApplicationLink.AttachDocuments`) and to deliver (`DocumentService.OpenAttachedAsync`) |
 | Presenting the portfolio | Rendering the CV | conformist | the public read models of profile, career, skills and featured projects, plus phone and address read from `Profile` (`CvService.cs`) |
 | Presenting the portfolio | Publishing the legal pages | conformist | name, postal address and e-mail for the Impressum (`LegalPageService.cs`) |
