@@ -31,6 +31,8 @@
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <!-- Only NSwag needs it; pinned because 16.3.0 has GHSA-r5w3-c3gf-w53h. Remove once NSwag asks for 18.1.2 or later. -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
