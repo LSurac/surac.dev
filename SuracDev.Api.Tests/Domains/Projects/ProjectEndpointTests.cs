@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
+using SuracDev.Api.Domains.Documents.Contracts;
 using SuracDev.Api.Domains.Documents.Domain;
 using SuracDev.Api.Domains.Projects.Contracts;
 using SuracDev.Api.Domains.Projects.Domain;
@@ -177,5 +178,33 @@ public sealed class ProjectEndpointTests(PostgresFixture postgres)
     Assert.Contains("images", problem!.Errors.Keys);
     Assert.Equal(HttpStatusCode.Created, accepted.StatusCode);
     Assert.Equal("Image", Assert.Single(study!.Images).Caption);
+  }
+
+  [PostgresFact]
+  public async Task A_case_study_names_the_size_of_its_images_as_far_as_the_files_tell_it()
+  {
+    await using var factory = new ApiFactory(await postgres.CreateDatabaseAsync());
+    using var admin = await factory.CreateLoggedInClientAsync();
+    var withoutFile = await factory.AddDocumentAsync(DocumentKind.Image);
+    byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, .. "IHDR"u8, 0, 0, 5, 160, 0, 0, 3, 132];
+    using var upload = new MultipartFormDataContent
+    {
+      { new ByteArrayContent(png), "file", "start.png" },
+      { new StringContent(nameof(DocumentKind.Image)), "kind" },
+      { new StringContent(nameof(DocumentVisibility.Public)), "visibility" },
+    };
+    var uploaded = await admin.PostAsync("/api/admin/documents", upload);
+    var document = await uploaded.Content.ReadFromJsonAsync<AdminDocument>(ApiJson.Options);
+    await admin.PostAsJsonAsync(
+      "/api/admin/projects",
+      NewProject() with
+      {
+        Images = [new ImageForm(document!.Id, "Bild", null), new ImageForm(withoutFile, "Ohne Datei", null)],
+      });
+
+    using var client = factory.CreateClient();
+    var study = await client.GetFromJsonAsync<PublicCaseStudy>("/api/public/projects/neues-projekt", ApiJson.Options);
+
+    Assert.Equal([(1440, 900), (null, null)], study!.Images.Select(image => (image.Width, image.Height)));
   }
 }

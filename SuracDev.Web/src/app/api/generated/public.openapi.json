@@ -1151,6 +1151,18 @@
             "type": "string",
             "description": "Caption and alt text, if given.",
             "nullable": true
+          },
+          "width": {
+            "type": "integer",
+            "description": "Width in pixels, so the page can reserve the space; null when the file does not tell.",
+            "format": "int32",
+            "nullable": true
+          },
+          "height": {
+            "type": "integer",
+            "description": "Height in pixels; null together with Width.",
+            "format": "int32",
+            "nullable": true
           }
         }
       },

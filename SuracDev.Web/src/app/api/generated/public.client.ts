@@ -1701,6 +1701,10 @@ export interface PublicImage {
   documentId?: number;
   /** Caption and alt text, if given. */
   caption?: string | undefined;
+  /** Width in pixels, so the page can reserve the space; null when the file does not tell. */
+  width?: number | undefined;
+  /** Height in pixels; null together with Width. */
+  height?: number | undefined;
 }
 
 /** The profile as the open site shows it, in one locale. Phone and street address are never part of it (docs/content-model.md, "Visibility rules"). */

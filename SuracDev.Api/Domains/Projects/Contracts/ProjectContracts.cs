@@ -75,7 +75,9 @@ public sealed record PublicDecision(string Title, string TradeOff);
 /// <summary>One image of a case study.</summary>
 /// <param name="DocumentId">Served by <c>GET /api/public/documents/{id}</c>.</param>
 /// <param name="Caption">Caption and alt text, if given.</param>
-public sealed record PublicImage(long DocumentId, string? Caption);
+/// <param name="Width">Width in pixels, so the page can reserve the space; null when the file does not tell.</param>
+/// <param name="Height">Height in pixels; null together with <paramref name="Width"/>.</param>
+public sealed record PublicImage(long DocumentId, string? Caption, int? Width, int? Height);
 
 /// <summary>A project for the admin editor, with both locales, decisions and images.</summary>
 /// <param name="Id">The project's identifier.</param>

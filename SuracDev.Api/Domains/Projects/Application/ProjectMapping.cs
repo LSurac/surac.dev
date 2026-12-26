@@ -1,3 +1,4 @@
+using SuracDev.Api.Domains.Documents.Domain;
 using SuracDev.Api.Domains.Projects.Contracts;
 using SuracDev.Api.Domains.Projects.Domain;
 using SuracDev.Api.Shared.Application.Localization;
@@ -28,7 +29,10 @@ internal static class ProjectMapping
       text.FallbackFields);
   }
 
-  public static PublicCaseStudy ToCaseStudy(Project project, Locale locale)
+  public static PublicCaseStudy ToCaseStudy(
+    Project project,
+    Locale locale,
+    IReadOnlyDictionary<long, ImageSize> imageSizes)
   {
     var text = new LocalizedText<ProjectTranslation>(project.Translations, locale);
     var title = text.Text(t => t.Title, nameof(PublicCaseStudy.Title))!;
@@ -38,7 +42,7 @@ internal static class ProjectMapping
     var outcome = text.Text(t => t.Outcome, nameof(PublicCaseStudy.Outcome));
     var caseStudy = text.Text(t => t.CaseStudyMarkdown, nameof(PublicCaseStudy.CaseStudyHtml));
     var decisions = project.Decisions.Select(decision => ToPublic(decision, locale, text)).ToList();
-    var images = project.Images.Select(image => ToPublic(image, locale, text)).ToList();
+    var images = project.Images.Select(image => ToPublic(image, imageSizes, locale, text)).ToList();
     return new PublicCaseStudy(
       project.Slug.Value,
       project.Status,
@@ -119,10 +123,19 @@ internal static class ProjectMapping
     return result;
   }
 
-  private static PublicImage ToPublic(ProjectImage image, Locale locale, LocalizedText<ProjectTranslation> parent)
+  private static PublicImage ToPublic(
+    ProjectImage image,
+    IReadOnlyDictionary<long, ImageSize> imageSizes,
+    Locale locale,
+    LocalizedText<ProjectTranslation> parent)
   {
+    ImageSize? size = imageSizes.TryGetValue(image.DocumentId, out var known) ? known : null;
     var text = new LocalizedText<ProjectImageTranslation>(image.Translations, locale);
-    var result = new PublicImage(image.DocumentId, text.Text(t => t.Caption, nameof(PublicImage.Caption)));
+    var result = new PublicImage(
+      image.DocumentId,
+      text.Text(t => t.Caption, nameof(PublicImage.Caption)),
+      size?.Width,
+      size?.Height);
     if (text.FallbackFields.Count > 0)
     {
       parent.MarkFallback(nameof(PublicCaseStudy.Images));

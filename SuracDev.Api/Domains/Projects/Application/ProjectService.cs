@@ -12,7 +12,10 @@ namespace SuracDev.Api.Domains.Projects.Application;
 /// The use cases of projects: cards and case studies for the open site, CRUD for the admin. Owns
 /// the rules that span projects: a unique slug and at most five featured visible projects.
 /// </summary>
-public sealed class ProjectService(SuracDevDbContext dbContext, DocumentReferences documentReferences)
+public sealed class ProjectService(
+  SuracDevDbContext dbContext,
+  DocumentReferences documentReferences,
+  ImageSizes imageSizes)
 {
   /// <summary>How many visible projects the start page features.</summary>
   public const int MaxFeatured = 5;
@@ -48,7 +51,9 @@ public sealed class ProjectService(SuracDevDbContext dbContext, DocumentReferenc
 
     var project = await Complete(dbContext.Projects.AsNoTracking())
       .SingleOrDefaultAsync(p => p.Slug == parsed && p.IsVisible, cancellationToken) ?? throw notFound;
-    return ProjectMapping.ToCaseStudy(project, locale);
+    var sizes = await imageSizes.ReadAsync(
+      project.Images.Select(image => image.DocumentId).ToList(), cancellationToken);
+    return ProjectMapping.ToCaseStudy(project, locale, sizes);
   }
 
   /// <summary>Every project including hidden ones, in display order.</summary>

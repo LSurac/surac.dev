@@ -47,6 +47,7 @@ builder.Services.AddScoped<SuracDevSeeder>();
 builder.Services.AddScoped<AdminAuthService>();
 builder.Services.AddScoped<DocumentReferences>();
 builder.Services.AddScoped<DocumentService>();
+builder.Services.AddScoped<ImageSizes>();
 builder.Services.AddSingleton<DocumentStorage>();
 builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<ExperienceService>();
