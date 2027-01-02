@@ -47,7 +47,7 @@ dump fails.
 
 Workflows (`.github/workflows/`):
 
-- `gates.yml` — every push and pull request: API build, tests with coverage threshold, Web lint,
+- `gates.yml` — every push (also of Dependabot's branches; no second run for the pull request): API build, tests with coverage threshold, Web lint,
   tests with coverage threshold, SSR build, NSwag contract check, gitleaks. Linux runners, no secrets.
 - `deploy.yml` — push to `master`: gates, E2E, then `deploy.ps1 -Production` from a Windows runner
   over SSH to `${{ vars.PROD_HOST }}`. Host key pinned from `${{ vars.PROD_HOST_KEY }}`.

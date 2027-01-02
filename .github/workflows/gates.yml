@@ -1,6 +1,6 @@
 name: Gates
 
-# The quality gate on every push and pull request (docs/testing.md, "What CI enforces"). Linux
+# The quality gate on every push (docs/testing.md, "What CI enforces"). Linux
 # runners, no secrets: this workflow executes third-party code (npm scripts, test tooling) and must
 # never hold a deploy key.
 on:
@@ -8,7 +8,8 @@ on:
     # master and dev run the gates inside their deploy workflows (workflow_call below); running
     # them twice would only cancel each other through the concurrency group.
     branches-ignore: [master, dev]
-  pull_request:
+  # No pull_request trigger: the push to its branch already ran the gates, and its checks show on the
+  # pull request. A second run only costs minutes, and gitleaks-action would need a token for it.
   workflow_call:
 
 permissions:
