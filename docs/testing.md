@@ -77,7 +77,7 @@ npm run e2e           # Playwright, needs Docker for the throwaway database
 
 ## What CI enforces
 
-`gates.yml` runs on every push and pull request: API build and tests with the coverage threshold,
+`gates.yml` runs on every push: API build and tests with the coverage threshold,
 Web lint, Web tests with the coverage threshold, Web SSR build, NSwag contract check (generated
 clients must match the API), `gitleaks`. The E2E suite runs in the deploy workflows before anything
 reaches a host. A red gate blocks the deploy.
