@@ -1,0 +1,58 @@
+version: 2
+
+# Monthly version updates, ready for the monthly maintenance (skill server-maintenance). Minor and patch updates of one
+# ecosystem arrive as one grouped pull request, a major update stays a pull request of its own. Security updates come at once.
+# A pull request is untested until the gate ran on its branch; a merge can deploy, see the docs.
+updates:
+  - package-ecosystem: "npm"
+    directory: "/SuracDev.Web"
+    target-branch: "dev"
+    schedule:
+      interval: "monthly"
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Angular 22 accepts only TypeScript >=6.0 <6.1; an update past it would break npm ci.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+
+  - package-ecosystem: "nuget"
+    directories:
+      - "/SuracDev.Api"
+      - "/SuracDev.Api.Tests"
+    target-branch: "dev"
+    schedule:
+      interval: "monthly"
+    groups:
+      nuget-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/SuracDev.Api"
+      - "/SuracDev.Web"
+    target-branch: "dev"
+    schedule:
+      interval: "monthly"
+    groups:
+      docker-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "monthly"
+    groups:
+      docker-compose-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions-minor-patch:
+        update-types: ["minor", "patch"]
