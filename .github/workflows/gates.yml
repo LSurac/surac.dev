@@ -9,7 +9,7 @@ on:
     # them twice would only cancel each other through the concurrency group.
     branches-ignore: [master, dev]
   # No pull_request trigger: the push to its branch already ran the gates, and its checks show on the
-  # pull request. A second run only costs minutes, and gitleaks-action would need a token for it.
+  # pull request. A second run only costs minutes.
   workflow_call:
 
 permissions:
@@ -36,6 +36,9 @@ jobs:
         env:
           GITLEAKS_CONFIG: .gitleaks.toml
           GITLEAKS_ENABLE_SUMMARY: "true"
+          # The run's own read-only token: without it the action looks up the account anonymously and fails
+          # whenever the runner's address has used up GitHub's limit.
+          GITHUB_TOKEN: ${{ github.token }}
 
   api:
     name: API build and tests
